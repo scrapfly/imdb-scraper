@@ -9,7 +9,7 @@
 
 Use a title ID with `scrape_reviews` for audience reviews. For a cast or crew member, pass a person ID to `scrape_person`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-imdb) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imdb-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-imdb) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imdb-scraper.md)
 
 ## Choose a function
 
@@ -35,6 +35,130 @@ poetry run python run.py scrape_reviews '{"title_id": "TITLE_ID"}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_reviews`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "string"},
+      "author": {"type": ["string", "null"]},
+      "summary": {"type": ["string", "null"]},
+      "text": {"type": ["string", "null"]},
+      "rating": {"type": ["integer", "null"]},
+      "spoiler": {"type": "boolean"}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_chart</code> · rank, id, url, name</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "rank": {"type": ["integer", "null"]},
+      "id": {"type": "string"},
+      "url": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "type": {"type": ["string", "null"]},
+      "rating_value": {"type": ["number", "null"]},
+      "rating_count": {"type": ["integer", "null"]},
+      "year": {"type": ["integer", "null"]}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_person</code> · id, url, name, bio</summary>
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {"type": ["string", "null"]},
+    "url": {"type": "string"},
+    "name": {"type": ["string", "null"]},
+    "bio": {"type": ["string", "null"]},
+    "birth_date": {"type": ["string", "null"]},
+    "professions": {"type": ["array", "null"], "items": {"type": "string"}},
+    "filmography": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": ["string", "null"]},
+          "name": {"type": ["string", "null"]},
+          "type": {"type": ["string", "null"]},
+          "category": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_search</code> · id, url, name, type</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "string"},
+      "url": {"type": "string"},
+      "name": {"type": ["string", "null"]},
+      "type": {"type": ["string", "null"]},
+      "year": {"type": ["integer", "null"]},
+      "rating_value": {"type": ["number", "null"]},
+      "rating_count": {"type": ["integer", "null"]}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_titles</code> · id, url, name, type</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "string"},
+      "url": {"type": "string"},
+      "name": {"type": "string"},
+      "type": {"type": ["string", "null"]},
+      "rating_value": {"type": ["number", "null"]},
+      "rating_count": {"type": ["integer", "null"]},
+      "description": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
